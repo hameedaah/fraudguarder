@@ -1,0 +1,24 @@
+{
+  "dataset": "PaySim",
+  "classifier": "XGBoost",
+  "class_names": [
+    "Low Risk",
+    "Medium Risk",
+    "High Risk"
+  ],
+  "feature_names": [
+    "step",
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "orig_error",
+    "dest_error",
+    "is_high_risk_type",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER"
+  ]
+}

@@ -1,0 +1,407 @@
+/* FraudGuard - Dashboard Styles */
+
+/* COLOUR TOKENS (edit these to retheme)
+   Background:  #eef2f7
+   Card:        #ffffff
+   Sidebar:     #1e293b
+   Primary:     #4f46e5
+   Low Risk:    #16a34a   Low BG: #dcfce7
+   Medium Risk: #d97706   Med BG: #fef3c7
+   High Risk:   #dc2626   High BG:#fee2e2
+   Muted:       #64748b
+   Border:      #e2e8f0
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined&display=swap');
+
+/* Typography (scoped - does NOT override icon fonts) */
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+label,
+input,
+select,
+textarea,
+button,
+.stMarkdown,
+.stMetricLabel,
+.stMetricValue {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background-color: #eef2f7 !important;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #1e293b !important;
+}
+
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label {
+    color: #cbd5e1 !important;
+}
+
+section[data-testid="stSidebar"] p {
+    margin-bottom: 6px;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #f1f5f9 !important;
+}
+
+section[data-testid="stSidebar"] .stSelectbox label,
+section[data-testid="stSidebar"] .stSlider label {
+    color: #94a3b8 !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-weight: 600;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: #334155 !important;
+}
+
+/* Slider track colours */
+section[data-testid="stSidebar"] .st-emotion-cache-1ju38gd {
+    background: #749FE5 !important;
+}
+
+section[data-testid="stSidebar"] .st-emotion-cache-1ju38gd {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.25) 0%, #749FE5 0%, #749FE5 50%, rgba(255, 255, 255, 0.25) 50%) !important;
+}
+
+section[data-testid="stSidebar"] .st-emotion-cache-h6hn6c {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.25) 0%, #749FE5 0%, #749FE5 100%, rgba(255, 255, 255, 0.25) 100%) !important;
+}
+
+section[data-testid="stSidebar"] .st-emotion-cache-1v3hvtd {
+    background: #749FE5 !important;
+}
+
+/* Sidebar BUTTONS */
+section[data-testid="stSidebar"] .stButton>button {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+    border: 1.5px solid #475569 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+section[data-testid="stSidebar"] .stButton>button:hover {
+    background-color: #334155 !important;
+    border-color: #749FE5 !important;
+    box-shadow: 0 0 0 2px rgba(116, 159, 229, 0.35) !important;
+    transform: scale(1.03);
+    color: #fff !important;
+}
+
+/* Active / primary button */
+section[data-testid="stSidebar"] .stButton>button[kind="primary"],
+section[data-testid="stSidebar"] .stButton>button[data-testid="stBaseButton-primary"] {
+    background-color: #749FE5 !important;
+    border-color: #749FE5 !important;
+    color: #fff !important;
+}
+
+section[data-testid="stSidebar"] .stButton>button[kind="primary"]:hover,
+section[data-testid="stSidebar"] .stButton>button[data-testid="stBaseButton-primary"]:hover {
+    background-color: #749FE5 !important;
+    border-color: #a3c4f3 !important;
+    box-shadow: 0 0 0 2px rgba(116, 159, 229, 0.45) !important;
+    transform: scale(1.03);
+}
+
+/* Sidebar collapse toggle */
+[data-testid="collapsedControl"] {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+
+[data-testid="collapsedControl"] svg {
+    color: #94a3b8 !important;
+}
+
+/* KPI cards */
+.kpi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 18px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .06), 0 1px 3px rgba(0, 0, 0, .04);
+    text-align: center;
+    margin-bottom: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+.kpi-value {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.kpi-label {
+    font-size: .7rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .9px;
+    margin-top: 7px;
+}
+
+.kpi-delta {
+    font-size: .78rem;
+    color: #4f46e5;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+/* Panel title (inside st.container) */
+.panel-title {
+    font-size: .72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Transaction card rows in live feed */
+.txn-card {
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid;
+    background: #f8fafc;
+    font-size: .875rem;
+    cursor: pointer;
+    transition: box-shadow .15s;
+}
+
+.txn-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.txn-low {
+    border-left-color: #16a34a;
+}
+
+.txn-medium {
+    border-left-color: #d97706;
+}
+
+.txn-high {
+    border-left-color: #dc2626;
+    background: #fff8f8;
+}
+
+.badge {
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.badge-low {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.badge-medium {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.badge-high {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Alert rows */
+.alert-row {
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+    background: #fff8f8;
+    border-left: 3px solid #dc2626;
+    font-size: .8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Status pills */
+.sb-live {
+    display: inline-block;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.sb-paused {
+    display: inline-block;
+    background: #fef3c7;
+    color: #d97706;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.sb-idle {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.sb-done {
+    display: inline-block;
+    background: #ede9fe;
+    color: #7c3aed;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+hr {
+    border-color: #e2e8f0 !important;
+    margin: 20px 0;
+}
+
+.stProgress>div>div>div {
+    background: #4f46e5;
+}
+
+/* Global button overrides */
+.stButton>button {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Style ONLY top-level st.container(border=True), NOT nested scrollables */
+div[data-testid="stVerticalBlockBorderWrapper"]:not([data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlockBorderWrapper"])>div {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .06), 0 1px 3px rgba(0, 0, 0, .04) !important;
+}
+
+/* Scrollable containers: thin scrollbars */
+div[data-testid="stVerticalBlock"] {
+    scrollbar-width: thin;
+    scrollbar-color: #e2e8f0 transparent;
+}
+
+/* Form submit button */
+.stForm [data-testid="stBaseButton-primary"]>button,
+.stForm button[kind="primary"],
+.stFormSubmitButton>button {
+    background-color: #334155 !important;
+    border-color: #334155 !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+}
+
+.stFormSubmitButton>button:hover {
+    background-color: #334155 !important;
+    border-color: #334155 !important;
+    box-shadow: 0 0 0 2px rgba(116, 159, 229, 0.45) !important;
+    transform: scale(1.03);
+}
+
+/* Remove any overlay / opacity from containers */
+.stApp [data-testid="stVerticalBlock"] {
+    opacity: 1 !important;
+}
+
+/* Form Inputs */
+.stNumberInput,
+.stTextInput,
+.stSelectbox,
+.stForm {
+    --primary-color: #334155 !important;
+    --primary: #334155 !important;
+}
+
+/* Border focus styling for all inputs and selectboxes */
+div[data-baseweb="input"],
+div[data-baseweb="select"] {
+    border-color: #e2e8f0;
+}
+
+/* div[data-baseweb="input"]:focus-within,
+div[data-baseweb="base-input"]:focus-within,
+div[data-baseweb="select"]:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+div[data-baseweb="select"] > div:focus-within,
+.stNumberInput div:focus-within,
+.stTextInput div:focus-within,
+.stSelectbox div:focus-within  */
+
+.stNumberInput div:focus-within,
+.stSelectbox div:focus-within {
+    border-color: #334155 !important;
+    border-width: 0.5px;
+}
+
+/* Step buttons (+ / -) in number inputs */
+div[data-testid="stNumberInput"] button {
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+div[data-testid="stNumberInput"] button:hover {
+    background-color: rgba(51, 65, 85, 0.1) !important;
+    color: #334155 !important;
+}
+
+div[data-testid="stNumberInput"] button:active,
+div[data-testid="stNumberInput"] button:focus {
+    background-color: #334155 !important;
+    color: #ffffff !important;
+    border-color: #334155 !important;
+}
+
+/* Styled toast popup for high-risk warnings (red alert look) */
+div[data-testid="stToast"] {
+    background-color: #fef2f2 !important;
+    color: #991b1b !important;
+    border: 1.5px solid #fca5a5 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 18px rgba(220, 38, 38, 0.18) !important;
+}
+
+div[data-testid="stToast"] p,
+div[data-testid="stToast"] span,
+div[data-testid="stToast"] label,
+div[data-testid="stToast"] div {
+    color: #991b1b !important;
+    font-weight: 600 !important;
+}
