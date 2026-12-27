@@ -1,163 +1,161 @@
 # FraudGuarder
 
-FraudGuarder is a machine-learning fraud detection project for classifying financial transactions into three risk levels:
+**Multi-class machine learning for suspicious mobile banking transaction monitoring**
 
-- **Low Risk**
-- **Medium Risk**
-- **High Risk**
+FraudGuarder is a Computer Science final-year research project that evaluates machine learning approaches to financial transaction risk classification. It combines anomaly detection, supervised learning and a Streamlit dashboard to monitor transactions in a simulated real-time environment.
 
-The project evaluates three classifiers across four financial transaction datasets and deploys the selected model in a Streamlit dashboard for simulated real-time monitoring and custom transaction scoring.
+Instead of treating transactions as either fraudulent or legitimate, FraudGuarder assigns one of three risk levels to support more informative transaction monitoring.
 
-## Overview
+## Results at a glance
 
-FraudGuarder extends conventional binary fraud detection by representing transaction risk as a three-class problem.
+| Metric | Result |
+|---|---:|
+| Datasets evaluated | 4 |
+| Classifiers compared | 3 |
+| XGBoost mean validation multi-class AUC (MAUC) | 0.9857 |
+| XGBoost mean validation High Risk recall | 0.8518 |
+| Random Forest mean validation Macro F1-score | 0.9003 |
+| Reserved PaySim test transactions replayed | 5,000 |
 
-The risk labels are constructed as follows:
+XGBoost was selected for the dashboard because it achieved the highest mean validation MAUC across the four datasets. Random Forest performed better on mean High Risk precision and Macro F1, illustrating the trade-off between detection sensitivity and false alerts.
 
-- **Low Risk (0):** non-fraudulent transactions without anomalous behaviour.
-- **Medium Risk (1):** non-fraudulent transactions identified as anomalous using Isolation Forest.
-- **High Risk (2):** transactions originally labelled as fraudulent.
+## Features
 
-Three machine-learning classifiers are evaluated:
+- Data preprocessing and feature engineering across four financial transaction datasets.
+- Anomaly-based risk-label construction using Isolation Forest.
+- Comparative evaluation of Random Forest, Linear SVM and XGBoost.
+- Class weighting to address imbalanced risk classes.
+- Streamlit dashboard with sequential transaction replay, risk predictions, prediction confidence, High Risk alerts and risk distributions.
+- Manual transaction scoring and prediction-latency monitoring.
 
-- Random Forest
-- Linear Support Vector Machine
-- XGBoost
+## Technology stack
 
-Model comparison is performed across four datasets using:
+Python · NumPy · Pandas · scikit-learn · XGBoost · Streamlit · Jupyter Notebooks
 
-- Multi-Class AUC (MAUC)
-- Macro F1
-- High-Risk Recall
-- High-Risk Precision
+## Methodology
 
-XGBoost is selected for the deployed FraudGuarder application. The current frontend uses the **PaySim dataset and XGBoost model only**.
+```mermaid
+flowchart TD
+    A[Financial transaction datasets] --> B[Dataset preparation and stratified split]
+    B --> C[Isolation Forest fitted on non-fraudulent training data]
+    C --> D[Three-class risk label construction]
+    D --> E[Feature transformation and model training]
+    E --> F[Random Forest]
+    E --> G[Linear SVM]
+    E --> H[XGBoost]
+    F --> I[Validation metrics and model comparison]
+    G --> I
+    H --> I
+    I --> J[Selected XGBoost model for PaySim]
+    J --> K[Streamlit dashboard and held-out transaction replay]
+```
+
+Each dataset was divided into stratified training (70%), validation (15%) and test (15%) partitions. Learned preprocessing transformations were fitted on training data and applied to validation and test partitions.
+
+Isolation Forest was fitted on non-fraudulent training transactions, using an anomaly threshold derived from the 95th percentile of training anomaly scores. The fitted detector and threshold were applied without refitting to validation and test transactions.
+
+| Risk level | Label | Definition |
+|---|---:|---|
+| Low Risk | 0 | Originally non-fraudulent and not identified as anomalous |
+| Medium Risk | 1 | Originally non-fraudulent but identified as anomalous by Isolation Forest |
+| High Risk | 2 | Originally labelled fraudulent |
+
+Medium Risk is an anomaly-based proxy label, not independently confirmed fraud.
 
 ## Datasets
 
-The datasets are **not included in this repository** because of their size and distribution requirements.
-
-They can be downloaded from Kaggle:
-
 | Dataset | Source |
-| --- | --- |
-| PaySim | [Synthetic Financial Datasets for Fraud Detection](https://www.kaggle.com/datasets/ealaxi/paysim1) |
-| BankSim | [Synthetic Data from a Financial Payment System](https://www.kaggle.com/datasets/ealaxi/banksim1) |
-| IEEE-CIS Fraud Detection | [IEEE-CIS Fraud Detection Competition](https://www.kaggle.com/competitions/ieee-fraud-detection) |
-| European Credit Card Fraud | [Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) |
+|---|---|
+| PaySim | Kaggle — Synthetic Financial Datasets for Fraud Detection |
+| BankSim | Kaggle — Synthetic Data from a Financial Payment System |
+| IEEE-CIS Fraud Detection | Kaggle — IEEE-CIS Fraud Detection competition |
+| European Credit Card Fraud | Kaggle — Credit Card Fraud Detection |
 
-After downloading the datasets, place the required files in the `datasets/` directory. If your downloaded filenames differ from those used in the notebooks, update the dataset paths accordingly.
+Raw datasets are not included in the repository because of their size and distribution requirements. Download them separately and place them in `datasets/` to reproduce the training experiments. Match filenames to the notebook paths or update those paths as necessary. For IEEE-CIS, the preprocessing workflow combines the required transaction and identity data.
 
-> **Note:** The IEEE-CIS dataset is provided by Kaggle as separate transaction and identity files. The project preprocessing workflow combines the required files before model training.
+## Model evaluation
 
-## Project Structure
+Mean **validation** performance across the four datasets:
+
+| Metric | XGBoost | Random Forest | Linear SVM |
+|---|---:|---:|---:|
+| Multi-class AUC (MAUC) | **0.9857** | 0.9722 | 0.9518 |
+| Macro F1 | 0.8531 | **0.9003** | 0.7507 |
+| High Risk recall | **0.8518** | 0.7189 | 0.6285 |
+| High Risk precision | 0.6341 | **0.9332** | 0.5718 |
+| High Risk F1 | 0.6930 | **0.7965** | 0.5844 |
+| Accuracy | 0.9664 | **0.9861** | 0.9522 |
+
+MAUC was the primary model-selection metric. The validation results were used for model selection; they should not be interpreted as independent live-system or production test performance.
+
+## Dashboard
+
+The FraudGuarder dashboard uses the selected PaySim XGBoost model. It supports:
+
+- Sequential replay of reserved historical test transactions.
+- Live-updating transaction feed with risk class and prediction confidence.
+- High Risk alerts and a cumulative risk distribution.
+- Summary indicators and model-inference latency measurements.
+- Manual transaction scoring using transaction characteristics.
+
+An initial 99-transaction simulation reported approximately 3.29 ms average model-prediction latency per transaction under the tested conditions. This is model-inference latency, not an end-to-end production banking latency benchmark.
+
+<!-- Add permitted dashboard screenshots here after uploading them to a folder in the repository. -->
+
+## Project structure
 
 ```text
 fraudguarder/
-├── dashboard/
+├── dashboard/                  # Streamlit application and styling
 │   ├── app.py
 │   └── style.css
-├── datasets/
-│   └── # Download datasets locally; not tracked by Git
-├── notebooks/
+├── datasets/                   # Local raw datasets (download separately)
+├── notebooks/                  # Dataset-specific experiments
 │   ├── 01_paysim.ipynb
 │   ├── 02_banksim.ipynb
 │   ├── 03_ieee_cis.ipynb
 │   ├── 04_european_creditcard.ipynb
 │   └── 05_model_comparison.ipynb
-├── results/
-│   └── # Exported validation results
-├── saved_models/
-│   └── paysim/
-│       ├── xgb.pkl
-│       ├── scaler.pkl
-│       ├── feature_names.json
-│       └── preprocessing_metadata.json
-├── simulation_data/
-│   └── paysim/
-│       ├── X_test_sample.npy
-│       ├── y_test_sample.npy
-│       ├── display_meta_sample.csv
-│       └── metadata.json
-├── src/
+├── results/                    # Exported evaluation results
+├── saved_models/paysim/        # Selected model and preprocessing artefacts
+│   ├── xgb.pkl
+│   ├── scaler.pkl
+│   ├── feature_names.json
+│   └── preprocessing_metadata.json
+├── simulation_data/paysim/     # Reserved transaction replay data
+│   ├── X_test_sample.npy
+│   ├── y_test_sample.npy
+│   ├── display_meta_sample.csv
+│   └── metadata.json
+├── src/                        # Reusable ML utilities
 │   ├── __init__.py
 │   ├── evaluation.py
 │   ├── preprocessing.py
 │   ├── simulation.py
 │   └── training_pipeline.py
 ├── requirements.txt
-├── LICENSE
 └── README.md
 ```
 
-## Methodology
-
-The project follows the workflow below:
-
-```text
-Raw Transaction Data
-        ↓
-Dataset-Specific Cleaning and Feature Engineering
-        ↓
-Train / Validation / Test Split
-        ↓
-Isolation Forest on Non-Fraud Training Transactions
-        ↓
-Three-Class Risk Label Construction
-        ↓
-Feature Transformation and Scaling
-        ↓
-Random Forest / Linear SVM / XGBoost
-        ↓
-Validation-Based Model Comparison
-        ↓
-XGBoost Selection
-        ↓
-PaySim + XGBoost Streamlit Deployment
-```
-
-### Risk Label Construction
-
-Isolation Forest is fitted using only non-fraudulent training transactions. Its anomaly scores are used to distinguish unusual but not confirmed fraudulent behaviour from normal transactions.
-
-This produces:
-
-```text
-0 → Low Risk
-1 → Medium Risk
-2 → High Risk
-```
-
-### Model Evaluation
-
-The main comparison metrics are:
-
-- **MAUC:** overall discrimination across the three risk classes.
-- **Macro F1:** balanced performance across all risk classes.
-- **High-Risk Recall:** ability to detect actual High-Risk transactions.
-- **High-Risk Precision:** reliability of High-Risk predictions.
-
-MAUC is treated as the primary model-selection metric, while the remaining metrics provide supporting evidence about balanced and High-Risk classification performance.
-
-## Installation
+## Getting started
 
 ### 1. Clone the repository
 
 ```bash
-git clone  https://github.com/hameedaah/fraudguarder.git
+git clone https://github.com/hameedaah/fraudguarder.git
 cd fraudguarder
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-On Windows:
+Windows (PowerShell):
 
-```bash
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 ```
 
-On macOS/Linux:
+macOS/Linux:
 
 ```bash
 python3 -m venv .venv
@@ -170,115 +168,37 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Download the datasets
+### 4. Run the dashboard
 
-Download the required datasets from the Kaggle links in the [Datasets](#datasets) section and place them in the local `datasets/` directory.
-
-The dataset files are intentionally excluded from version control.
-
-## Running the Experiments
-
-The notebooks are organised by dataset:
-
-```text
-01_paysim.ipynb
-02_banksim.ipynb
-03_ieee_cis.ipynb
-04_european_creditcard.ipynb
-05_model_comparison.ipynb
-```
-
-Run the dataset notebooks first to preprocess the data, construct the three risk classes, train the candidate classifiers, and export validation results.
-
-After the four dataset experiments have completed, run:
-
-```text
-05_model_comparison.ipynb
-```
-
-to compare model performance across datasets.
-
-## Running the FraudGuarder Dashboard
-
-The deployed application currently uses:
-
-```text
-Dataset:    PaySim
-Classifier: XGBoost
-```
-
-Start the Streamlit dashboard from the project root:
+From the project root:
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
-The dashboard provides:
+The dashboard expects the PaySim model, preprocessing artefacts and replay data under `saved_models/paysim/` and `simulation_data/paysim/`. Ensure those files are available locally before launching it.
 
-- simulated real-time transaction scoring;
-- Low-, Medium-, and High-Risk classification;
-- prediction confidence;
-- prediction latency monitoring;
-- High-Risk alerts;
-- transaction-level inspection;
-- risk-distribution monitoring; and
-- manual PaySim transaction scoring.
+### 5. Reproduce the experiments (optional)
 
-## Simulation
+To retrain and compare models, download the four datasets and place them in `datasets/`. Open and run the dataset-specific notebooks in order:
 
-The dashboard replays a prepared sample of PaySim transactions from:
+1. `notebooks/01_paysim.ipynb`
+2. `notebooks/02_banksim.ipynb`
+3. `notebooks/03_ieee_cis.ipynb`
+4. `notebooks/04_european_creditcard.ipynb`
+5. `notebooks/05_model_comparison.ipynb`
 
-```text
-simulation_data/paysim/
-```
+Run the comparison notebook after the dataset experiments have generated their validation results.
 
-The sample contains model-ready transaction features, true risk labels, display metadata, and class metadata.
+## Limitations and future work
 
-Transactions are replayed in the order in which they were exported. High-Risk transactions are not artificially moved forward in the stream.
+- The evaluation uses historical datasets and simulated transaction replay rather than live banking infrastructure.
+- Medium Risk labels are inferred anomaly labels and do not represent independently verified suspicious activity.
+- Performance varies across datasets and metrics; further testing is required before operational use.
+- Future work may explore live-stream evaluation, scalability, adaptive anomaly thresholds, explainable predictions and analyst feedback.
 
-## Reproducibility
+## Research context
 
-To reproduce the experiments:
+This project was developed as undergraduate final-year research. An associated research manuscript has been prepared but is not published. The repository documents the implemented system; the unpublished manuscript is not included here.
 
-1. Download the four datasets from their original Kaggle sources.
-2. Place them in the local `datasets/` directory.
-3. Install the dependencies from `requirements.txt`.
-4. Run the four dataset notebooks.
-5. Run the model-comparison notebook.
-6. Export the selected PaySim/XGBoost deployment artifacts.
-7. Launch the Streamlit dashboard.
-
-Random seeds are used where applicable to support reproducible splitting, anomaly detection, sampling, and model training.
-
-## Technologies
-
-- Python
-- pandas
-- NumPy
-- scikit-learn
-- XGBoost
-- Matplotlib
-- Plotly
-- Streamlit
-- joblib
-- Jupyter Notebook
-
-## Repository Notes
-
-Large raw datasets are intentionally excluded from this repository.
-
-Generated caches, virtual environments, notebook checkpoints, environment files, and other local development artefacts should also remain excluded through `.gitignore`.
-
-Do not commit Kaggle credentials, API tokens, `.env` files, or other secrets.
-
-## License
-
-See the [LICENSE](LICENSE) file for the licence applicable to this repository.
-
-The external datasets remain subject to the licences and terms specified by their original publishers and Kaggle pages.
-
-## Acknowledgements
-
-The project uses publicly available fraud-detection datasets made available through Kaggle, including PaySim, BankSim, IEEE-CIS Fraud Detection, and the European Credit Card Fraud Detection dataset.
-
-Please refer to the original dataset pages for authorship, licensing, citation, and usage requirements.
+**Project maintainer:** [Hameedat Abdussalam](https://github.com/hameedaah)
