@@ -100,8 +100,17 @@ The FraudGuarder dashboard uses the selected PaySim XGBoost model. It supports:
 
 An initial 99-transaction simulation reported approximately 3.29 ms average model-prediction latency per transaction under the tested conditions. This is model-inference latency, not an end-to-end production banking latency benchmark.
 
-<!-- Add permitted dashboard screenshots here after uploading them to a folder in the repository. -->
+### Monitoring Dashboard
 
+![FraudGuarder Dashboard](docs/images/dashboard.png)
+
+### Transaction Monitoring and Risk Alerts
+
+![Risk Monitoring](docs/images/risk-monitoring.png)
+
+### Manual Transaction Scoring
+
+![Manual Scoring](docs/images/manual-scoring.png)
 ## Project structure
 
 ```text
