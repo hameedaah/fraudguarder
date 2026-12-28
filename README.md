@@ -2,7 +2,7 @@
 
 **Multi-class machine learning for suspicious mobile banking transaction monitoring**
 
-FraudGuarder is a Computer Science final-year research project that evaluates machine learning approaches to financial transaction risk classification. It combines anomaly detection, supervised learning and a Streamlit dashboard to monitor transactions in a simulated real-time environment.
+FraudGuarder is a research project that evaluates machine learning approaches to financial transaction risk classification. It combines anomaly detection, supervised learning and a Streamlit dashboard to monitor transactions in a simulated real-time environment.
 
 Instead of treating transactions as either fraudulent or legitimate, FraudGuarder assigns one of three risk levels to support more informative transaction monitoring.
 
